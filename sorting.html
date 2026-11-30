@@ -52,15 +52,18 @@
             </figcaption>
           </figure>
           <div class="ceremony-content">
+            <!-- JavaScript reveals the quiz and builds the answer buttons. -->
             <div class="quiz" id="quiz" hidden>
               <p id="quiz-step">Въпрос 1 от 5</p>
               <div class="quiz-progress" aria-hidden="true">
                 <span id="quiz-progress"></span>
               </div>
+              <!-- tabindex=-1 lets the script focus headings without adding Tab stops. -->
               <h2 class="subheading" id="quiz-question" tabindex="-1">Кое качество цениш най-много?</h2>
               <div class="choices" id="quiz-choices" role="group" aria-labelledby="quiz-question"></div>
               <section class="quiz-result" id="result" aria-labelledby="result-title" hidden>
                 <h2 class="subheading" id="result-title" tabindex="-1">Твоят дом</h2>
+                <!-- Announce result changes without interrupting screen-reader speech. -->
                 <p id="result-summary" aria-live="polite"></p>
                 <div class="result-houses" id="result-houses"></div>
                 <button class="text-link action-link" id="quiz-reset" type="button">
@@ -69,6 +72,7 @@
                 </button>
               </section>
             </div>
+            <!-- Show a useful alternative when JavaScript is disabled. -->
             <noscript>
               <p class="intro">
                 За интерактивния тест е необходимо да включите JavaScript. Можете да прочетете за

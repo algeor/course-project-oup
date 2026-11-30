@@ -43,6 +43,7 @@
           </div>
           <p class="intro">Хогуортс е измислено училище за магия от света на Хари Потър, създаден от Дж. К. Роулинг.</p>
         </div>
+        <!-- CSS flows these paragraphs into two columns, or one on small screens. -->
         <div class="columns">
           <p>Училището е основано преди повече от хиляда години от четирима магьосници: Годрик Грифиндор, Хелга Хафълпаф, Роуина Рейвънклоу и Салазар Слидерин. Всеки от тях създава дом, който отразява неговите ценности.</p>
           <p>
@@ -57,10 +58,12 @@
         </div>
         <div class="archive-record">
           <p class="eyebrow" lang="en">FROM THE SCHOOL ARCHIVE</p>
+          <!-- caption names the table; each tr contains a row label (th) and value (td). -->
           <table>
             <caption>Визитна картичка на училището</caption>
             <tbody>
               <tr>
+                <!-- scope links this header to its row for screen readers. -->
                 <th scope="row">Основано</th>
                 <td>Около X век</td>
               </tr>

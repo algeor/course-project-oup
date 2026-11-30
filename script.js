@@ -6,7 +6,7 @@ let framePending = false;
 let pageDistance = 1;
 let lastProgress = -1;
 
-// Естествен скрол: requestAnimationFrame обединява събитията в един кадър.
+// Clamp progress to 0-100% and update the bar only when its value changes.
 function updateProgress() {
   framePending = false;
   const value = Math.round(Math.max(0, Math.min(1, window.scrollY / pageDistance)) * 1000) / 10;
@@ -15,32 +15,37 @@ function updateProgress() {
     lastProgress = value;
   }
 }
+// Batch frequent scroll events into one update per animation frame.
 function requestProgress() {
   if (framePending) return;
   framePending = true;
   requestAnimationFrame(updateProgress);
 }
 function refreshLayout() {
+  // Match CSS scroll padding to the actual sticky-header height.
   const height = header.offsetHeight + 'px';
   if (document.documentElement.style.getPropertyValue('--header-height') !== height) {
     document.documentElement.style.setProperty('--header-height', height);
   }
-  // Геометрията се измерва при resize/промяна на съдържанието, не при скрол.
+  // Cache the scrollable distance on layout changes; keep scroll events free of measurements.
   pageDistance = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   requestProgress();
 }
+// The passive listener updates progress without cancelling native scrolling.
 window.addEventListener('scroll', requestProgress, { passive: true });
 window.addEventListener('resize', refreshLayout);
 if ('ResizeObserver' in window) {
+  // Images and quiz content can change page size without a window resize.
   const observer = new ResizeObserver(refreshLayout);
   observer.observe(header);
   observer.observe(document.body);
 }
 refreshLayout();
 
-// Архивно писмо: два слоя в една grid клетка, без модал или focus trap.
+// The photo and letter share a grid cell; the letter stays part of the page.
 function initInvitation() {
   const invitation = document.getElementById('invitation');
+  // This shared script also runs on pages without an invitation.
   if (!invitation) return;
   const letter = document.getElementById('letter');
   const letterPhoto = document.getElementById('invitation-photo');
@@ -49,11 +54,13 @@ function initInvitation() {
   let letterOpen = false;
 
   invitation.classList.add('invitation-ready');
+  // inert blocks interaction; aria-hidden hides the closed letter from screen readers.
   letter.inert = true;
   letter.setAttribute('aria-hidden', 'true');
   letterToggle.hidden = false;
   letterClose.hidden = false;
 
+  // Keep visibility, keyboard access and accessibility state in sync.
   function setLetterOpen(open) {
     letterOpen = open;
     invitation.classList.toggle('letter-open', open);
@@ -61,11 +68,14 @@ function initInvitation() {
     letter.inert = !open;
     letter.setAttribute('aria-hidden', String(!open));
     letterPhoto.setAttribute('aria-hidden', String(open));
+    // Focus the opened letter, or return to its trigger, without moving the page.
     if (open) letter.focus({ preventScroll: true });
     else letterToggle.focus({ preventScroll: true });
   }
+  // Button clicks toggle or close the letter; keyboard activation also fires click.
   letterToggle.addEventListener('click', () => setLetterOpen(!letterOpen));
   letterClose.addEventListener('click', () => setLetterOpen(false));
+  // Escape closes an open letter through the same state and focus handler.
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && letterOpen) {
       event.preventDefault();
@@ -75,9 +85,10 @@ function initInvitation() {
 }
 initInvitation();
 
-// Индексът на отговора продължава да означава същия дом като в оригиналния тест.
+// Answer indices match house and score indices throughout the quiz.
 function initQuiz() {
   const quiz = document.getElementById('quiz');
+  // Only the sorting page contains the quiz.
   if (!quiz) return;
 
   const houses = [
@@ -105,6 +116,7 @@ function initQuiz() {
     ['Какво правиш при несправедливост?', ['Защитавам пострадалия', 'Търся начин да променя правилата', 'Разследвам причината', 'Подкрепям засегнатите']],
     ['Как искаш да бъдеш запомнен?', ['Като смел човек', 'Като успешен човек', 'Като мъдър човек', 'Като верен приятел']]
   ];
+  // Scores follow house order: Gryffindor, Slytherin, Ravenclaw, Hufflepuff.
   let scores = [0, 0, 0, 0];
   let questionIndex = 0;
   const result = document.getElementById('result');
@@ -119,11 +131,14 @@ function initQuiz() {
   quiz.hidden = false;
 
   function focusQuizHeading(heading) {
+    // Move keyboard focus first, suppressing the browser's automatic scroll.
     heading.focus({ preventScroll: true });
+    // Scroll only as needed, instantly; CSS scroll padding leaves room for the header.
     heading.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
   function renderResult() {
+    // Every house with the highest score wins, including ties.
     const highest = Math.max(...scores);
     const winners = houses.filter((house, index) => scores[index] === highest);
     step.textContent = 'Церемонията приключи';
@@ -136,7 +151,7 @@ function initQuiz() {
     result.style.setProperty('--result-accent', winners.length === 1 ? winners[0].accent : 'var(--gold)');
     resultHouses.replaceChildren();
 
-    // При равенство показваме ВСИЧКИ победители — няма случаен избор.
+    // Build a result article for each winner; ties are never resolved randomly.
     winners.forEach(house => {
       const article = document.createElement('article');
       article.className = 'result-house';
@@ -165,6 +180,7 @@ function initQuiz() {
 
   function renderQuestion() {
     choices.replaceChildren();
+    // Progress counts answered questions and reaches 100% after the fifth answer.
     quizProgress.style.width = questionIndex / questions.length * 100 + '%';
     if (questionIndex === questions.length) {
       renderResult();
@@ -173,7 +189,7 @@ function initQuiz() {
     step.textContent = 'Въпрос ' + (questionIndex + 1) + ' от ' + questions.length;
     question.textContent = questions[questionIndex][0];
     const answers = questions[questionIndex][1].map((label, index) => ({ label, index }));
-    // Разместваме визуалната подредба, без да променяме точките за дома.
+    // Rotate the displayed answers while preserving each answer's house index.
     answers.sort((a, b) => ((a.index + questionIndex) % 4) - ((b.index + questionIndex) % 4));
     answers.forEach(({ label, index }, position) => {
       const button = document.createElement('button');
@@ -186,6 +202,7 @@ function initQuiz() {
       const text = document.createElement('span');
       text.textContent = label;
       button.append(number, text);
+      // Each click gives one point to that house, then advances to the next question.
       button.addEventListener('click', () => {
         scores[index]++;
         questionIndex++;
@@ -196,6 +213,7 @@ function initQuiz() {
     });
     refreshLayout();
   }
+  // Reset clears scores and old results, then focuses the first question.
   reset.addEventListener('click', () => {
     scores = [0, 0, 0, 0];
     questionIndex = 0;

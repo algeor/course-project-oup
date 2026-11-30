@@ -2,6 +2,8 @@
 
 Интерактивна дигитална биография на Хогуортс за университетски проект от първи курс. Само HTML5, CSS3 и Vanilla JavaScript. Няма frameworks, външни шрифтове или JavaScript зависимости.
 
+For the English file map, requirements checklist, defence notes, demo sequence and current verification results, see [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md).
+
 ## Локално стартиране
 
 Отворете `index.html` директно в браузър. Всички снимки и интеракции работят без интернет; само външните връзки изискват връзка.
@@ -43,34 +45,24 @@ Dark academia и фотографска хроника: midnight `#0B1118`, slat
 - `assets/scenes/` — четирите запазени cinematic WebP сцени от V4.
 - `assets/houses/` — фотографските знамена на четирите дома.
 - `assets/editorial/` — писмо, Разпределителна шапка и библиотека.
-- `photos/` — предоставените оригинални PNG файлове. Библиотеката е копирана от предоставения файл в Downloads.
 
 Всички страници използват общи `style.css`, `script.js` и `assets/`. Инициализацията на писмото и теста проверява дали съответният елемент присъства. Header и footer са статични във всеки HTML файл, за да работят навигацията и директното отваряне без JavaScript или сървър; при промяна на общото меню се обновяват шестте файла. Всяка страница има собствено заглавие, описание, един `h1` и връзка за прескачане към основното съдържание.
 
-| Оригинал | WebP | Резолюция | Размер, bytes |
-| --- | --- | --- | ---: |
-| photos/flags/ChatGPT Image Nov 26, 2026, 03_14_44 PM-1.png | assets/houses/gryffindor.webp | 520 × 780 | 81 118 |
-| photos/flags/ChatGPT Image Nov 26, 2026, 03_14_45 PM-2.png | assets/houses/slytherin.webp | 520 × 780 | 84 656 |
-| photos/flags/ChatGPT Image Nov 26, 2026, 03_14_46 PM-3.png | assets/houses/ravenclaw.webp | 520 × 780 | 88 036 |
-| photos/flags/ChatGPT Image Nov 26, 2026, 03_14_46 PM-4.png | assets/houses/hufflepuff.webp | 520 × 780 | 91 876 |
-| photos/Enchanting Hogwarts Acceptance Letter Still Life.png | assets/editorial/invitation.webp | 1536 × 1024 | 359 554 |
-| photos/Gothic Hall Sorting Hat.png | assets/editorial/sorting-hat.webp | 1448 × 1086 | 199 410 |
-| photos/Hogwarts Library at Dusk.png | assets/editorial/library.webp | 1672 × 941 | 384 946 |
+| WebP | Резолюция | Размер, bytes |
+| --- | --- | ---: |
+| assets/houses/gryffindor.webp | 520 × 780 | 81 118 |
+| assets/houses/slytherin.webp | 520 × 780 | 84 656 |
+| assets/houses/ravenclaw.webp | 520 × 780 | 88 036 |
+| assets/houses/hufflepuff.webp | 520 × 780 | 91 876 |
+| assets/editorial/invitation.webp | 1536 × 1024 | 359 554 |
+| assets/editorial/sorting-hat.webp | 1448 × 1086 | 199 410 |
+| assets/editorial/library.webp | 1672 × 941 | 384 946 |
 
-Седемте изображения са в WebP. Четирите знамена са преоразмерени от оригиналните PNG до 520 × 780 px, quality 85, със запазено съотношение 2:3 и без изрязване. Това покрива показване до 260 px ширина при двойна плътност на пикселите. Трите редакционни фотографии запазват оригиналната си резолюция и quality 90. Общ размер **1 289 596 bytes (1.29 MB)** вместо **19 621 556 bytes (19.62 MB)** — около **93.4% по-малко**. Оригиналите остават в `photos/`.
+Седемте изображения са в WebP. Четирите знамена са преоразмерени от оригиналните PNG до 520 × 780 px, quality 85, със запазено съотношение 2:3 и без изрязване. Това покрива показване до 260 px ширина при двойна плътност на пикселите. Трите редакционни фотографии запазват оригиналната си резолюция и quality 90. Общ размер **1 289 596 bytes (1.29 MB)** вместо **19 621 556 bytes (19.62 MB)** — около **93.4% по-малко**. Сайтът използва само оптимизираните файлове в `assets/`; изходните PNG не са включени в проекта.
 
 Намерено е само едно различно изображение на Разпределителната шапка; копието в Downloads е идентично. Използвана е тази предоставена фотография, без подмяна или генериране на нова версия.
 
 Четирите сцени `journey.webp`, `arrival.webp`, `entrance.webp` и `great-hall.webp` са запазени в `assets/scenes/`. Неизползваните SVG на замъка и гербовете са премахнати. `hat.svg` служи за favicon и иконата към теста, а `chapter-ornament.svg` украсява началото на трите съответни глави.
-
-Пример за повторна конверсия; Pillow е инструмент за подготовка, не зависимост на сайта:
-
-```python
-from PIL import Image
-Image.open("photos/Hogwarts Library at Dusk.png").convert("RGB").save(
-    "assets/editorial/library.webp", "WEBP", quality=90, method=6
-)
-```
 
 ## Как работят интеракциите
 

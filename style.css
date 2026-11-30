@@ -1,4 +1,4 @@
-/* Единна система: цветове, три шрифтови стека, размери и движение. */
+/* Shared variables keep colors, fonts, spacing and motion consistent. */
 :root {
   --night: #0B1118;
   --slate: #17232E;
@@ -33,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  /* Leave room below the sticky header when scrolling to links or quiz headings. */
   scroll-padding-top: calc(var(--header-height) + 20px);
 }
 
@@ -212,6 +213,7 @@ nav,
   z-index: 40;
 }
 
+/* Flexbox aligns the brand and navigation side by side on wide screens. */
 .site-header {
   position: sticky;
   top: 0;
@@ -263,7 +265,7 @@ nav {
   text-underline-offset: 6px;
 }
 
-/* Филмовото заглавие е над езерото; горната част остава за замъка. */
+/* Place the opening title over the lake, leaving the castle visible above it. */
 .opening {
   position: relative;
   min-height: calc(100svh - var(--header-height));
@@ -340,7 +342,7 @@ nav {
   margin: 0;
 }
 
-/* Шест глави с обща ширина и ритъм; разделители само при съдържателна нужда. */
+/* Give all six chapters a shared content width and vertical spacing. */
 .section {
   position: relative;
   width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
@@ -348,7 +350,7 @@ nav {
   padding-block: var(--section-space);
 }
 
-/* Винетките остават в горното отстояние на съответната страница. */
+/* Keep decorative ornaments inside the space above each chapter. */
 .chapter-ornament {
   position: absolute;
   top: calc(var(--section-space) / 2 - 16px);
@@ -398,7 +400,7 @@ nav {
   height: auto;
 }
 
-/* Двата слоя споделят grid клетка: височината е резервирана и няма скок. */
+/* Grid places the invitation text beside its photo and letter. */
 .invitation {
   display: grid;
   grid-template-columns: .85fr 1.15fr;
@@ -428,6 +430,7 @@ nav {
   display: grid;
 }
 
+/* Both layers share one grid cell, reserving height so toggling causes no jump. */
 .invitation-ready .invitation-visual>* {
   grid-area: 1 / 1;
   transition: opacity var(--duration-reveal) var(--ease);
@@ -510,7 +513,7 @@ nav {
   padding: 8px 0;
 }
 
-/* Трите спирки споделят композиция и непрекъсната златна линия. */
+/* The three travel stops share a layout and a continuous gold line. */
 .journey-chapter {
   --route-inset: clamp(28px, 4vw, 56px);
 }
@@ -595,7 +598,7 @@ nav {
   outline-offset: 6px;
 }
 
-/* Историята и таблицата са истински текст и семантичен училищен архив. */
+/* column-count flows the history text into two columns; column-gap separates them. */
 .columns {
   column-count: 2;
   column-gap: var(--space-6);
@@ -662,7 +665,7 @@ td {
   color: var(--muted);
 }
 
-/* Пълните знамена: естествено съотношение 2:3, без crop, zoom или карти. */
+/* Show complete house banners in their original 2:3 proportions. */
 .houses-chapter {
   padding-block: var(--space-5);
 }
@@ -692,6 +695,7 @@ td {
   flex-shrink: 0;
 }
 
+/* Four equal grid columns become two, then one, at the breakpoints below. */
 .houses {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -758,12 +762,13 @@ td {
   color: var(--ivory);
 }
 
-/* Илюстрована глава: увод, дисциплини и три етапа на обучението. */
+/* The education chapter groups the introduction, subjects and study stages. */
 .education-chapter {
   display: grid;
   gap: var(--space-6);
 }
 
+/* Named grid areas place the image beside text; narrower screens stack them. */
 .education-opening {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -860,7 +865,7 @@ td {
   margin-bottom: var(--space-2);
 }
 
-/* Финалът използва фотографията и спокойни текстови избори. */
+/* Place the sorting photo beside the quiz on wide screens. */
 .ceremony-layout {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -1046,6 +1051,7 @@ footer nav {
   margin-block: var(--space-3);
 }
 
+/* Up to 1000px: stack the education introduction and use two house columns. */
 @media (max-width: 1000px) {
   :root {
     --space-6: 3rem;
@@ -1090,6 +1096,7 @@ footer nav {
   }
 }
 
+/* Up to 760px: stack main layouts and use a single history text column. */
 @media (max-width: 760px) {
   :root {
     --header-height: 100px;
@@ -1259,6 +1266,7 @@ footer nav {
   }
 }
 
+/* Small phones need tighter navigation, smaller text and narrower result images. */
 @media (max-width: 440px) {
   .site-header nav {
     gap: 11px;
@@ -1303,6 +1311,7 @@ footer nav {
   }
 }
 
+/* Very narrow screens show one house per row. */
 @media (max-width: 359px) {
   .site-header nav {
     font-size: 10px;
@@ -1332,6 +1341,7 @@ footer nav {
   }
 }
 
+/* Short, wide viewports need a more compact opening title and spacing. */
 @media (max-height: 520px) and (min-width: 761px) {
   .opening-copy {
     padding-top: var(--space-4);
@@ -1355,6 +1365,7 @@ footer nav {
   }
 }
 
+/* Respect reduced-motion preferences by disabling animation and smooth scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
