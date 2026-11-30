@@ -1,75 +1,115 @@
 <!DOCTYPE html>
 <html lang="bg">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B1118">
-  <meta name="description" content="Една магическа хроника на Хогуортс — получи своята покана и открий училището за магия.">
-  <title>Начало — Hogwarts</title>
-  <link rel="icon" href="assets/hat.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/scenes/arrival.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Към съдържанието</a>
-  <div id="progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Хогуортс — начало" aria-current="page"><span aria-hidden="true">✦</span> HOGWARTS</a>
-    <nav aria-label="Основна навигация">
-      <a href="journey.html">Пътешествие</a>
-      <a href="history.html">История</a>
-      <a href="houses.html">Домове</a>
-      <a href="study.html">Обучение</a>
-      <a href="sorting.html">Шапката</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0B1118">
+    <meta name="description" content="Една магическа хроника на Хогуортс — получи своята покана и открий училището за магия.">
+    <title>Начало — Hogwarts</title>
+    <link rel="icon" href="assets/hat.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/scenes/arrival.webp" fetchpriority="high">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Към съдържанието</a>
+    <div id="progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Хогуортс — начало" aria-current="page">
+        <span aria-hidden="true">✦</span>
+        HOGWARTS
+      </a>
+      <nav aria-label="Основна навигация">
+        <a href="journey.html">Пътешествие</a>
+        <a href="history.html">История</a>
+        <a href="houses.html">Домове</a>
+        <a href="study.html">Обучение</a>
+        <a href="sorting.html">Шапката</a>
+      </nav>
+    </header>
 
-  <main id="main-content" tabindex="-1">
-    <section class="opening" id="home" aria-labelledby="page-title">
-      <img class="opening-image" src="assets/scenes/arrival.webp" width="1672" height="941" alt="Осветен готически замък над езеро по здрач; лодки и фенери очакват на брега." fetchpriority="high" decoding="async">
-      <div class="opening-copy">
-        <p class="eyebrow" lang="en">SCOTLAND · A THOUSAND YEARS OF MAGIC</p>
-        <h1 id="page-title">Hogwarts</h1>
-        <p class="opening-subtitle" lang="en">Beyond the Castle</p>
-        <p class="opening-intro">Училище за магия и вълшебство</p>
-      </div>
-      <div class="opening-footer">
-        <p class="opening-index" lang="en">I — VI / A MAGICAL CHRONICLE</p>
-        <a class="text-link" href="#invitation">Началото на историята <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
+    <main id="main-content" tabindex="-1">
+      <section class="opening" id="home" aria-labelledby="page-title">
+        <img class="opening-image" src="assets/scenes/arrival.webp" width="1672" height="941" alt="Осветен готически замък над езеро по здрач; лодки и фенери очакват на брега." fetchpriority="high" decoding="async">
+        <div class="opening-copy">
+          <p class="eyebrow" lang="en">SCOTLAND · A THOUSAND YEARS OF MAGIC</p>
+          <h1 id="page-title">Hogwarts</h1>
+          <p class="opening-subtitle" lang="en">Beyond the Castle</p>
+          <p class="opening-intro">Училище за магия и вълшебство</p>
+        </div>
+        <div class="opening-footer">
+          <p class="opening-index" lang="en">I — VI / A MAGICAL CHRONICLE</p>
+          <a class="text-link" href="#invitation">
+            Началото на историята
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
 
-    <section class="section invitation" id="invitation" aria-labelledby="invitation-title">
-      <div class="invitation-copy">
-        <p class="eyebrow" lang="en">01 / THE INVITATION</p>
-        <h2 id="invitation-title">Твоята история<br><em>започва тук.</em></h2>
-        <p class="intro">Някои истории започват с писмо.<br>Твоята те очаква.</p>
-        <p class="section-note">Един печат. Едно обещание.<br>Един свят, който предстои да откриеш.</p>
-        <button class="text-link action-link" id="letter-toggle" type="button" aria-controls="letter" aria-expanded="false" hidden>Отвори писмото <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="invitation-visual">
-        <figure class="invitation-photo" id="invitation-photo">
-          <img src="assets/editorial/invitation.webp" width="1536" height="1024" alt="Античен пергаментов плик с герб на Хогуортс и бордо восъчен печат, сред книги, перо и свещ." loading="lazy" decoding="async">
-          <figcaption class="photo-caption"><span lang="en">01.1 / THE ACCEPTANCE LETTER</span><span>Поканата</span></figcaption>
-        </figure>
-        <!-- Без JavaScript писмото остава видимо под снимката. -->
-        <article class="letter" id="letter" tabindex="-1" aria-labelledby="letter-title">
-          <h3 id="letter-title">Хогуортс</h3>
-          <p class="letter-address">Уважаеми бъдещ ученико,</p>
-          <p>Имаме удоволствието да Ви поканим да откриете света на магията.</p>
-          <a class="letter-accept" href="journey.html">Приемам поканата <span aria-hidden="true">↗</span></a>
-          <div class="letter-footer"><p>С най-добри пожелания,<br>Хогуортс</p><button class="letter-close" id="letter-close" type="button" hidden>Затвори писмото</button></div>
-        </article>
-      </div>
-    </section>
-  </main>
+      <section class="section invitation" id="invitation" aria-labelledby="invitation-title">
+        <div class="invitation-copy">
+          <p class="eyebrow" lang="en">01 / THE INVITATION</p>
+          <h2 id="invitation-title">
+            Твоята история
+            <br>
+            <em>започва тук.</em>
+          </h2>
+          <p class="intro">
+            Някои истории започват с писмо.
+            <br>
+            Твоята те очаква.
+          </p>
+          <p class="section-note">
+            Един печат. Едно обещание.
+            <br>
+            Един свят, който предстои да откриеш.
+          </p>
+          <button class="text-link action-link" id="letter-toggle" type="button" aria-controls="letter" aria-expanded="false" hidden>
+            Отвори писмото
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="invitation-visual">
+          <figure class="invitation-photo" id="invitation-photo">
+            <img src="assets/editorial/invitation.webp" width="1536" height="1024" alt="Античен пергаментов плик с герб на Хогуортс и бордо восъчен печат, сред книги, перо и свещ." loading="lazy" decoding="async">
+            <figcaption class="photo-caption">
+              <span lang="en">01.1 / THE ACCEPTANCE LETTER</span>
+              <span>Поканата</span>
+            </figcaption>
+          </figure>
+          <!-- Без JavaScript писмото остава видимо под снимката. -->
+          <article class="letter" id="letter" tabindex="-1" aria-labelledby="letter-title">
+            <h3 id="letter-title">Хогуортс</h3>
+            <p class="letter-address">Уважаеми бъдещ ученико,</p>
+            <p>Имаме удоволствието да Ви поканим да откриете света на магията.</p>
+            <a class="letter-accept" href="journey.html">
+              Приемам поканата
+              <span aria-hidden="true">↗</span>
+            </a>
+            <div class="letter-footer">
+              <p>
+                С най-добри пожелания,
+                <br>
+                Хогуортс
+              </p>
+              <button class="letter-close" id="letter-close" type="button" hidden>Затвори писмото</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
 
-  <footer>
-    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> HOGWARTS</a>
-    <p class="footer-title" lang="en">Every story begins with a little magic.</p>
-    <p>Учебен проект · HTML, CSS и JavaScript · Неофициална фен страница</p>
-    <nav aria-label="Източници и информация за проекта"><a href="https://www.harrypotter.com/" target="_blank" rel="noopener noreferrer">Harry Potter</a><a href="https://github.com/algeor/course-project-oup" target="_blank" rel="noopener noreferrer">Код на проекта</a></nav>
-  </footer>
-</body>
+    <footer>
+      <a class="brand" href="index.html">
+        <span aria-hidden="true">✦</span>
+        HOGWARTS
+      </a>
+      <p class="footer-title" lang="en">Every story begins with a little magic.</p>
+      <p>Учебен проект · HTML, CSS и JavaScript · Неофициална фен страница</p>
+      <nav aria-label="Източници и информация за проекта">
+        <a href="https://www.harrypotter.com/" target="_blank" rel="noopener noreferrer">Harry Potter</a>
+        <a href="https://github.com/algeor/course-project-oup" target="_blank" rel="noopener noreferrer">Код на проекта</a>
+      </nav>
+    </footer>
+  </body>
 </html>
